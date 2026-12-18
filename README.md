@@ -21,13 +21,17 @@ client/
     hooks/              useVendors, useDebounce, useActiveSection
     utils/              filters.js (+ filters.test.js)
     styles/             tokens, reset, base, utilities, index (cascade layers)
-    config.js           WhatsApp settings read from .env
+    config.js           API base URL and WhatsApp settings read from .env
+  vercel.json           SPA fallback for Vercel
+  .env.example
 server/
   app.js                Express app (exported for tests)
-  server.js             starts the server
+  server.js             starts the server (loads server/.env if present)
+  corsOptions.js        CORS allowed-origin rules
+  .env.example
   routes/ controllers/ models/   simple MVC split
   data/vendors.json     12 sample vendors
-  tests/vendors.test.js API tests
+  tests/                API and CORS tests
 ```
 
 ## Setup
@@ -47,22 +51,65 @@ npm install
 npm run dev          # or: npm start
 ```
 
+No `.env` is needed for local development. The optional `server/.env` is described under Environment variables.
+
 **Terminal 2: client on http://localhost:5173** (from the repo root)
 
 ```bash
 cd client
 npm install
-cp .env.example .env # then set VITE_WHATSAPP_NUMBER (country code + number, digits only)
+cp .env.example .env # then set VITE_WHATSAPP_NUMBER; leave VITE_API_URL empty
 npm run dev
 ```
 
 On Windows: `copy .env.example .env`
 
-Open http://localhost:5173. In development, Vite proxies `/api` to `http://localhost:5000` (see `client/vite.config.js`), so no CORS setup is needed. The API port can be changed with the `PORT` environment variable; if you change it, update the proxy target in `client/vite.config.js` as well.
+Open http://localhost:5173. In development `VITE_API_URL` is empty, so the client calls the relative `/api` path and Vite proxies it to `http://localhost:5000` (see `client/vite.config.js`). If you change the API `PORT`, update the proxy target there as well.
 
 Production build: `cd client && npm run build && npm run preview` (the preview server uses the same `/api` proxy, so keep the API running).
 
-`.env` is git-ignored. The WhatsApp number ends up in the built JavaScript, so treat it as public.
+`.env` files are git-ignored; only the `.env.example` files are committed. Everything in `client/.env` is bundled into the built JavaScript, so treat it as public.
+
+## Environment variables
+
+**Client** (`client/.env`, read by Vite at build time, so rebuild after changing)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `VITE_API_URL` | empty | API origin without a trailing slash, e.g. `https://your-api.onrender.com`. Empty means relative `/api` (dev proxy). |
+| `VITE_WHATSAPP_NUMBER` | none | WhatsApp number, country code plus digits. The chat button is hidden when it is not set. |
+
+**Server** (`server/.env` or real environment variables; real variables win over the file)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `5000` | Port the API listens on. |
+| `CLIENT_ORIGIN` | empty | Allowed browser origins, comma-separated, no trailing slashes (spaces and trailing slashes are tolerated). If empty, all origins are allowed unless `NODE_ENV=production`, in which case none are. |
+| `NODE_ENV` | none | Set to `production` when deployed. |
+| `MONGODB_URI` | none | Placeholder only. Not used yet. |
+
+## Deployment notes
+
+The API and the client are deployed separately. Example setup with Render (API) and Vercel (client):
+
+**Render (web service for `server/`)**
+
+- Root directory `server`, build command `npm install`, start command `npm start`.
+- Environment variables: `NODE_ENV=production` and `CLIENT_ORIGIN=https://<your-vercel-app>.vercel.app`. Render provides `PORT` itself.
+- On a free plan the service sleeps when idle, so the first request after a pause can be slow.
+
+**Vercel (project for `client/`)**
+
+- Root directory `client`, framework Vite, build command `npm run build`, output directory `dist`.
+- Environment variables: `VITE_API_URL=https://<your-service>.onrender.com` and `VITE_WHATSAPP_NUMBER=<number>`.
+- `client/vercel.json` only provides the single-page-app fallback, so refreshing `/login` works. It does not proxy `/api`; the client calls the API directly through `VITE_API_URL`.
+
+**Deploy order**
+
+1. Deploy the API on Render and note its URL.
+2. Deploy the client on Vercel with `VITE_API_URL` set to that URL, and note the Vercel URL.
+3. Set `CLIENT_ORIGIN` on Render to the Vercel URL (add a custom domain here too if you use one) and restart the service.
+4. Open the Vercel URL and check that vendors load. `VITE_*` values are baked in at build time, so redeploy the client after changing them.
 
 ## API
 
@@ -118,7 +165,7 @@ No match returns `{ "total": 0, "vendors": [] }` with status 200.
 ## Tests
 
 ```bash
-cd server && npm test   # API tests: no params, search, city, category, combined, no match
+cd server && npm test   # API tests (search, city, category, combined, no match) and CORS tests
 cd client && npm test   # helper tests for result headings and active filters
 cd client && npm run lint
 ```
@@ -138,7 +185,6 @@ The vendor images are original gradient illustrations stored in `client/public/i
 - Real vendor photos and a database instead of a JSON file
 - Per-vendor WhatsApp numbers
 - Component and end-to-end tests
-- Configurable API URL for deployment
 
 ## License
 

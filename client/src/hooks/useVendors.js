@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { API_URL } from '../config.js'
 
 export function useVendors({ search = '', city = '', category = '' } = {}) {
   const params = new URLSearchParams()
@@ -12,7 +13,7 @@ export function useVendors({ search = '', city = '', category = '' } = {}) {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch(`/api/vendors?${query}`, { signal: controller.signal })
+    fetch(`${API_URL}/api/vendors?${query}`, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`Request failed (${res.status})`)
         return res.json()
