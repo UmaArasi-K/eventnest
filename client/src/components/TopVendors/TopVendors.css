@@ -3,7 +3,19 @@
     --_gap: var(--space-4);
     --_item-width: var(--strip-item-width);
     --_title-size: var(--font-size-lg);
-    --_strip-padding: var(--space-2);
+    --_strip-padding: var(--border-width-thick);
+    --_thumb-size: var(--thumb-size);
+    --_thumb-radius: var(--radius-round);
+    --_thumb-ring: var(--color-primary);
+    --_thumb-ring-width: var(--border-width-thick);
+    --_item-gap: var(--space-1);
+    --_name-size: var(--font-size-xs);
+    --_name-weight: var(--font-weight-medium);
+    --_name-color: var(--color-text);
+    --_name-lines: 2;
+    --_category-color: var(--color-muted);
+    --_arrows-display: flex;
+    --_focus: var(--focus-ring);
     --_scroll-margin: var(--header-offset);
     --_fade-width: var(--fade-width);
     --_fade-color: var(--color-bg);
@@ -35,7 +47,7 @@
   }
 
   .top-vendors__arrows {
-    display: flex;
+    display: var(--_arrows-display);
     gap: var(--_arrow-gap);
   }
 
@@ -98,5 +110,64 @@
   .top-vendors__item {
     flex: 0 0 var(--_item-width);
     scroll-snap-align: start;
+  }
+
+  .top-vendors__vendor {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--_item-gap);
+    width: 100%;
+    padding: 0;
+    text-align: center;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .top-vendors__thumb {
+    width: var(--_thumb-size);
+    height: var(--_thumb-size);
+    object-fit: cover;
+    border-radius: var(--_thumb-radius);
+    outline: var(--_thumb-ring-width) solid transparent;
+    transition: outline-color var(--_transition);
+  }
+
+  .top-vendors__vendor:hover .top-vendors__thumb {
+    outline-color: var(--_thumb-ring);
+  }
+
+  .top-vendors__vendor:focus-visible {
+    outline: var(--_focus);
+    border-radius: var(--radius-sm);
+  }
+
+  .top-vendors__text {
+    display: grid;
+  }
+
+  .top-vendors__name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--_name-size);
+    font-weight: var(--_name-weight);
+    line-height: var(--line-height-tight);
+    color: var(--_name-color);
+    -webkit-line-clamp: var(--_name-lines);
+    -webkit-box-orient: vertical;
+  }
+
+  .top-vendors__category {
+    font-size: var(--_name-size);
+    line-height: var(--line-height-tight);
+    color: var(--_category-color);
+  }
+
+  /* Touch screens scroll by swipe: hide the arrows. */
+  @media (hover: none) {
+    .top-vendors {
+      --_arrows-display: none;
+    }
   }
 }

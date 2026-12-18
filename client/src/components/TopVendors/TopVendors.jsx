@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
-import VendorCard from '../VendorCard/VendorCard.jsx'
 import './TopVendors.css'
 
-export default function TopVendors({ vendors }) {
+export default function TopVendors({ vendors, onSelect }) {
   const stripRef = useRef(null)
   const [edge, setEdge] = useState({ start: true, end: false })
 
@@ -56,7 +55,18 @@ export default function TopVendors({ vendors }) {
         >
           {vendors.map((v) => (
             <li key={v.id} className="top-vendors__item">
-              <VendorCard vendor={v} />
+              <button
+                className="top-vendors__vendor"
+                type="button"
+                aria-label={`Search for ${v.name}`}
+                onClick={() => onSelect(v.name)}
+              >
+                <img className="top-vendors__thumb" src={v.image} alt="" loading="lazy" />
+                <span className="top-vendors__text">
+                  <span className="top-vendors__name">{v.name}</span>
+                  <span className="top-vendors__category">{v.category}</span>
+                </span>
+              </button>
             </li>
           ))}
         </ul>

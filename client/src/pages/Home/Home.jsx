@@ -49,7 +49,7 @@ export default function Home() {
         onCategoryChange={setCategory}
       />
       <main className="home container">
-        {!filtersActive && <TopVendors vendors={topVendors} />}
+        {!filtersActive && <TopVendors vendors={topVendors} onSelect={setSearchText} />}
         <VendorGrid
           {...filtered}
           parts={getResultsParts(filtered.total, search, city, category)}
