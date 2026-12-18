@@ -2,13 +2,14 @@
 
 An event and vendor listing homepage, built as a pre-interview task for HarEvent. Visitors can browse vendors (photographers, caterers, decorators, venues, DJs, makeup artists), search by name, filter by city and category, and start a WhatsApp chat.
 
-**Live demo:** Not deployed.
+**Live demo:** https://eventnest-beige.vercel.app (API hosted on Render's free tier, so the first load can take up to a minute while it wakes up)
 
 ## Tech stack
 
 - **Client:** React 19, Vite, React Router, plain component-based CSS (design tokens, cascade layers, BEM class names). No UI libraries.
 - **Server:** Node.js, Express 5 (ESM), data in a JSON file.
 - **Tests:** Node's built-in test runner (`node --test`). Lint: Oxlint.
+- **Deployment:** Deployed on Vercel (client) and Render (API).
 
 ## Folder structure
 
@@ -90,25 +91,30 @@ Production build: `cd client && npm run build && npm run preview` (the preview s
 
 ## Deployment notes
 
-The API and the client are deployed separately. Example setup with Render (API) and Vercel (client):
+This project is deployed as two separate services: the **client on Vercel** and the **API on Render**.
 
-**Render (web service for `server/`)**
+**Render: API (web service for `server/`)**
 
 - Root directory `server`, build command `npm install`, start command `npm start`.
-- Environment variables: `NODE_ENV=production` and `CLIENT_ORIGIN=https://<your-vercel-app>.vercel.app`. Render provides `PORT` itself.
-- On a free plan the service sleeps when idle, so the first request after a pause can be slow.
+- Environment variables on Render:
+  - `NODE_ENV=production`
+  - `CLIENT_ORIGIN=https://eventnest-beige.vercel.app` (the Vercel URL, no trailing slash)
+  - `PORT` is provided by Render itself.
+- On the free plan the service sleeps when idle, so the first request after a pause can take up to a minute.
 
-**Vercel (project for `client/`)**
+**Vercel: client (project for `client/`)**
 
 - Root directory `client`, framework Vite, build command `npm run build`, output directory `dist`.
-- Environment variables: `VITE_API_URL=https://<your-service>.onrender.com` and `VITE_WHATSAPP_NUMBER=<number>`.
+- Environment variables on Vercel:
+  - `VITE_API_URL=https://<your-service>.onrender.com` (the Render URL, no trailing slash)
+  - `VITE_WHATSAPP_NUMBER=<number>`
 - `client/vercel.json` only provides the single-page-app fallback, so refreshing `/login` works. It does not proxy `/api`; the client calls the API directly through `VITE_API_URL`.
 
 **Deploy order**
 
 1. Deploy the API on Render and note its URL.
 2. Deploy the client on Vercel with `VITE_API_URL` set to that URL, and note the Vercel URL.
-3. Set `CLIENT_ORIGIN` on Render to the Vercel URL (add a custom domain here too if you use one) and restart the service.
+3. Set `CLIENT_ORIGIN` on Render to the Vercel URL (add a custom domain here too if you use one) and restart the service. Without it the API blocks the browser in production.
 4. Open the Vercel URL and check that vendors load. `VITE_*` values are baked in at build time, so redeploy the client after changing them.
 
 ## API
