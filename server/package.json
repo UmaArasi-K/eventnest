@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
+  "description": "EventNest API: Express vendor listing endpoint backed by a JSON file",
   "main": "server.js",
   "type": "module",
   "scripts": {
@@ -9,7 +9,6 @@
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
-  "keywords": [],
   "author": "Uma Arasi K",
   "license": "UNLICENSED",
   "dependencies": {

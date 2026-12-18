@@ -28,7 +28,11 @@ export default function VendorGrid({ vendors, total, loading, error, parts, filt
         ) : (
           <>
             <h2 className="vendor-grid__title">All vendors</h2>
-            {!loading && <p className="vendor-grid__count" aria-live="polite">{parts.lead}</p>}
+            {!error && (
+              <p className="vendor-grid__count" aria-live="polite">
+                {loading ? 'Loading vendors…' : parts.lead}
+              </p>
+            )}
           </>
         )}
         {filtersActive && (

@@ -16,7 +16,6 @@
     --_image-max: none;
     --_body-align: center;
     --_title-size: var(--font-size-base);
-    --_title-weight: var(--font-weight-bold);
     --_meta-size: var(--font-size-sm);
     --_meta-color: var(--color-muted);
     --_pill-bg: var(--color-primary-soft);
