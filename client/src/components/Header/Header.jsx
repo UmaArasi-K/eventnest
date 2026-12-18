@@ -1,18 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Header.css'
 
-const DEBOUNCE_MS = 300
-
-export default function Header({ onSearch }) {
-  const [text, setText] = useState('')
-
-  useEffect(() => {
-    if (!onSearch) return
-    const timer = setTimeout(() => onSearch(text.trim()), DEBOUNCE_MS)
-    return () => clearTimeout(timer)
-  }, [text, onSearch])
-
+export default function Header({ search, onSearchChange }) {
   return (
     <header className="header">
       <div className="header__inner container">
@@ -25,7 +14,7 @@ export default function Header({ onSearch }) {
           <a className="header__link" href="/#vendors">All vendors</a>
         </nav>
 
-        {onSearch && (
+        {onSearchChange && (
           <form className="header__search" role="search" onSubmit={(e) => e.preventDefault()}>
             <label className="visually-hidden" htmlFor="vendor-search">Search vendors by name</label>
             <input
@@ -33,8 +22,8 @@ export default function Header({ onSearch }) {
               className="header__input"
               type="search"
               placeholder="Search vendors by name"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
+              value={search}
+              onChange={(e) => onSearchChange(e.target.value)}
             />
           </form>
         )}

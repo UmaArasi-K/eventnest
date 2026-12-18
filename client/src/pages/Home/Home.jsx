@@ -4,29 +4,45 @@ import Header from '../../components/Header/Header.jsx'
 import TopVendors from '../../components/TopVendors/TopVendors.jsx'
 import VendorGrid from '../../components/VendorGrid/VendorGrid.jsx'
 import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton.jsx'
+import { useDebounce } from '../../hooks/useDebounce.js'
 import { useVendors } from '../../hooks/useVendors.js'
+import { getResultsHeading, hasActiveFilters } from '../../utils/filters.js'
 import './Home.css'
 
 export default function Home() {
-  const [search, setSearch] = useState('')
+  const [searchText, setSearchText] = useState('')
   const [city, setCity] = useState('')
+  const search = useDebounce(searchText.trim())
 
-  const filtered = useVendors({ search, city })
+  const filters = { search, city }
+  const filtered = useVendors(filters)
+  // Unfiltered list: feeds the city dropdown and the top vendors strip.
   const all = useVendors()
 
+  const filtersActive = hasActiveFilters(filters)
   const cities = useMemo(
     () => [...new Set(all.vendors.map((v) => v.city))].sort(),
     [all.vendors],
   )
   const topVendors = useMemo(() => all.vendors.filter((v) => v.isTop), [all.vendors])
 
+  function clearFilters() {
+    setSearchText('')
+    setCity('')
+  }
+
   return (
     <>
-      <Header onSearch={setSearch} />
+      <Header search={searchText} onSearchChange={setSearchText} />
       <Banner cities={cities} city={city} onCityChange={setCity} />
       <main className="home container">
-        <TopVendors vendors={topVendors} />
-        <VendorGrid {...filtered} />
+        {!filtersActive && <TopVendors vendors={topVendors} />}
+        <VendorGrid
+          {...filtered}
+          heading={getResultsHeading(filtered.total, search, city)}
+          filtersActive={filtersActive}
+          onClear={clearFilters}
+        />
       </main>
       <WhatsAppButton />
     </>

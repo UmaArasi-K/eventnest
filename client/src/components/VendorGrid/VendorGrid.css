@@ -6,9 +6,24 @@
     --_title-size: var(--font-size-lg);
     --_count-color: var(--color-muted);
     --_count-size: var(--font-size-sm);
-    --_message-color: var(--color-muted);
     --_error-color: var(--color-error);
     --_scroll-margin: var(--space-10);
+    --_empty-gap: var(--space-2);
+    --_empty-padding: var(--space-8);
+    --_empty-bg: var(--color-surface);
+    --_empty-border: var(--color-border);
+    --_empty-radius: var(--radius-md);
+    --_empty-icon-size: var(--font-size-2xl);
+    --_empty-hint-color: var(--color-muted);
+    --_border-width: var(--border-width);
+    --_clear-color: var(--color-primary);
+    --_clear-bg: var(--color-surface);
+    --_clear-height: var(--tap-size);
+    --_clear-padding: var(--space-4);
+    --_clear-radius: var(--radius-pill);
+    --_clear-weight: var(--font-weight-medium);
+    --_clear-hover-bg: var(--color-primary-soft);
+    --_transition: var(--transition);
 
     scroll-margin-top: var(--_scroll-margin);
   }
@@ -16,7 +31,7 @@
   .vendor-grid__head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: var(--_head-gap);
     margin-bottom: var(--_gap);
@@ -27,17 +42,49 @@
   }
 
   .vendor-grid__count {
+    margin-right: auto;
     font-size: var(--_count-size);
     color: var(--_count-color);
   }
 
-  .vendor-grid__message {
+  .vendor-grid__error {
     margin-bottom: var(--_gap);
-    color: var(--_message-color);
+    color: var(--_error-color);
   }
 
-  .vendor-grid__message--error {
-    --_message-color: var(--_error-color);
+  .vendor-grid__clear {
+    min-height: var(--_clear-height);
+    padding-inline: var(--_clear-padding);
+    font-weight: var(--_clear-weight);
+    color: var(--_clear-color);
+    cursor: pointer;
+    background: var(--_clear-bg);
+    border: var(--_border-width) solid var(--_clear-color);
+    border-radius: var(--_clear-radius);
+    transition: background var(--_transition);
+  }
+
+  .vendor-grid__clear:hover {
+    background: var(--_clear-hover-bg);
+  }
+
+  .vendor-grid__empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--_empty-gap);
+    padding: var(--_empty-padding);
+    text-align: center;
+    background: var(--_empty-bg);
+    border: var(--_border-width) dashed var(--_empty-border);
+    border-radius: var(--_empty-radius);
+  }
+
+  .vendor-grid__empty-icon {
+    font-size: var(--_empty-icon-size);
+  }
+
+  .vendor-grid__empty-hint {
+    color: var(--_empty-hint-color);
   }
 
   .vendor-grid__list {
