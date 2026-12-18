@@ -5,30 +5,47 @@
     --_border-width: var(--border-width);
     --_radius: var(--radius-md);
     --_shadow: var(--shadow-sm);
-    --_padding: var(--space-4);
-    --_gap: var(--space-1);
+    --_shadow-hover: var(--shadow-md);
+    --_lift: calc(var(--space-1) * -1);
+    --_padding: var(--space-3);
+    --_gap: var(--space-2);
     --_ratio: var(--ratio-card);
+    --_image-max: var(--card-image-max);
     --_title-size: var(--font-size-base);
     --_title-weight: var(--font-weight-bold);
     --_meta-size: var(--font-size-sm);
     --_meta-color: var(--color-muted);
+    --_pill-bg: var(--color-primary-soft);
+    --_pill-color: var(--color-primary-dark);
+    --_pill-padding: var(--space-1) var(--space-2);
+    --_pill-radius: var(--radius-pill);
+    --_pill-weight: var(--font-weight-medium);
+    --_pin-size: var(--pin-size);
     --_badge-bg: var(--color-accent);
     --_badge-color: var(--color-on-accent);
     --_badge-size: var(--font-size-sm);
     --_badge-padding: var(--space-1) var(--space-2);
     --_badge-radius: var(--radius-pill);
     --_badge-offset: var(--space-2);
+    --_focus: var(--focus-ring);
+    --_transition: var(--transition);
 
     overflow: hidden;
     background: var(--_bg);
     border: var(--_border-width) solid var(--_border-color);
     border-radius: var(--_radius);
     box-shadow: var(--_shadow);
+    transition: transform var(--_transition), box-shadow var(--_transition);
   }
 
-  .vendor-card--top {
-    --_border-color: var(--color-accent);
-    --_shadow: var(--shadow-md);
+  .vendor-card:hover {
+    box-shadow: var(--_shadow-hover);
+    transform: translateY(var(--_lift));
+  }
+
+  .vendor-card:focus-within {
+    outline: var(--_focus);
+    box-shadow: var(--_shadow-hover);
   }
 
   .vendor-card__media {
@@ -37,6 +54,7 @@
 
   .vendor-card__image {
     width: 100%;
+    max-height: var(--_image-max);
     aspect-ratio: var(--_ratio);
     object-fit: cover;
   }
@@ -55,6 +73,7 @@
 
   .vendor-card__body {
     display: grid;
+    justify-items: start;
     gap: var(--_gap);
     padding: var(--_padding);
   }
@@ -63,8 +82,28 @@
     font-size: var(--_title-size);
   }
 
-  .vendor-card__meta {
+  .vendor-card__category {
+    padding: var(--_pill-padding);
+    font-size: var(--_meta-size);
+    font-weight: var(--_pill-weight);
+    color: var(--_pill-color);
+    background: var(--_pill-bg);
+    border-radius: var(--_pill-radius);
+  }
+
+  .vendor-card__city {
     font-size: var(--_meta-size);
     color: var(--_meta-color);
+  }
+
+  .vendor-card__pin {
+    margin-right: var(--_gap);
+    font-size: var(--_pin-size);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vendor-card:hover {
+      transform: none;
+    }
   }
 }

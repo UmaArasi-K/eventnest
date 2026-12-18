@@ -4,7 +4,7 @@
     "name": "Lens & Light Studios",
     "category": "Photographer",
     "city": "Chennai",
-    "image": "https://picsum.photos/seed/vendor1/400/300",
+    "image": "/images/photographer.svg",
     "isTop": true
   },
   {
@@ -12,7 +12,7 @@
     "name": "Spice Route Caterers",
     "category": "Caterer",
     "city": "Bangalore",
-    "image": "https://picsum.photos/seed/vendor2/400/300",
+    "image": "/images/caterer.svg",
     "isTop": true
   },
   {
@@ -20,7 +20,7 @@
     "name": "Petal & Bloom Decor",
     "category": "Decorator",
     "city": "Mumbai",
-    "image": "https://picsum.photos/seed/vendor3/400/300",
+    "image": "/images/decorator.svg",
     "isTop": false
   },
   {
@@ -28,7 +28,7 @@
     "name": "Grand Orchid Banquet",
     "category": "Venue",
     "city": "Chennai",
-    "image": "https://picsum.photos/seed/vendor4/400/300",
+    "image": "/images/venue.svg",
     "isTop": true
   },
   {
@@ -36,7 +36,7 @@
     "name": "BeatDrop DJ Collective",
     "category": "DJ",
     "city": "Delhi",
-    "image": "https://picsum.photos/seed/vendor5/400/300",
+    "image": "/images/dj.svg",
     "isTop": false
   },
   {
@@ -44,7 +44,7 @@
     "name": "Glow Bridal Makeup",
     "category": "Makeup",
     "city": "Kochi",
-    "image": "https://picsum.photos/seed/vendor6/400/300",
+    "image": "/images/makeup.svg",
     "isTop": true
   },
   {
@@ -52,7 +52,7 @@
     "name": "Candid Moments",
     "category": "Photographer",
     "city": "Kochi",
-    "image": "https://picsum.photos/seed/vendor7/400/300",
+    "image": "/images/photographer.svg",
     "isTop": false
   },
   {
@@ -60,7 +60,7 @@
     "name": "Royal Feast Catering",
     "category": "Caterer",
     "city": "Chennai",
-    "image": "https://picsum.photos/seed/vendor8/400/300",
+    "image": "/images/caterer.svg",
     "isTop": false
   },
   {
@@ -68,7 +68,7 @@
     "name": "Dreamscape Events Decor",
     "category": "Decorator",
     "city": "Bangalore",
-    "image": "https://picsum.photos/seed/vendor9/400/300",
+    "image": "/images/decorator.svg",
     "isTop": true
   },
   {
@@ -76,7 +76,7 @@
     "name": "Lakeview Gardens",
     "category": "Venue",
     "city": "Bangalore",
-    "image": "https://picsum.photos/seed/vendor10/400/300",
+    "image": "/images/venue.svg",
     "isTop": false
   },
   {
@@ -84,7 +84,7 @@
     "name": "Pulse Sound & Lights",
     "category": "DJ",
     "city": "Mumbai",
-    "image": "https://picsum.photos/seed/vendor11/400/300",
+    "image": "/images/dj.svg",
     "isTop": true
   },
   {
@@ -92,7 +92,7 @@
     "name": "Blush Studio",
     "category": "Makeup",
     "city": "Delhi",
-    "image": "https://picsum.photos/seed/vendor12/400/300",
+    "image": "/images/makeup.svg",
     "isTop": false
   }
 ]

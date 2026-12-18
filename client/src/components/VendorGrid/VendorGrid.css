@@ -101,8 +101,13 @@
 
   @media (min-width: 900px) {
     .vendor-grid {
-      --_columns: 3;
       --_gap: var(--space-5);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .vendor-grid {
+      --_columns: 4;
     }
   }
 }
