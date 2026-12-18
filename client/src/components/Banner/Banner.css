@@ -4,15 +4,16 @@
     --_bg-end: var(--color-primary-dark);
     --_color: var(--color-on-primary);
     --_padding-top: var(--space-3);
+    --_padding-bottom: var(--space-5);
     --_gap: var(--space-2);
-    --_overlap: var(--space-8);
+    --_overlap: var(--space-0);
     --_title-size: var(--font-size-lg);
     --_card-bg: var(--color-surface);
     --_card-color: var(--color-text);
     --_card-padding: var(--space-4);
     --_card-gap: var(--space-3);
     --_card-radius: var(--radius-md);
-    --_card-shadow: var(--shadow-md);
+    --_card-shadow: var(--shadow-lg);
     --_card-margin-top: var(--space-3);
     --_columns: 1fr;
     --_label-size: var(--font-size-sm);
@@ -28,6 +29,7 @@
     --_btn-bg-hover: var(--color-primary);
     --_btn-color: var(--color-on-accent);
     --_btn-color-hover: var(--color-on-primary);
+    --_btn-border: var(--color-accent);
     --_btn-weight: var(--font-weight-bold);
     --_btn-padding: var(--space-6);
     --_transition: var(--transition);
@@ -41,6 +43,7 @@
     display: grid;
     gap: var(--_gap);
     padding-top: var(--_padding-top);
+    padding-bottom: var(--_padding-bottom);
   }
 
   .banner__title {
@@ -88,7 +91,7 @@
     color: var(--_btn-color);
     cursor: pointer;
     background: var(--_btn-bg);
-    border: 0;
+    border: var(--_border-width) solid var(--_btn-border);
     border-radius: var(--_control-radius);
     transition: background var(--_transition), color var(--_transition);
   }
@@ -100,7 +103,6 @@
 
   @media (min-width: 600px) {
     .banner {
-      --_overlap: var(--space-6);
       --_columns: 1fr 1fr;
     }
 
@@ -109,9 +111,17 @@
     }
   }
 
+  /* 900px+: filters in one row, overlapping the hero. */
   @media (min-width: 900px) {
     .banner {
       --_columns: 1fr 1fr auto;
+      --_padding-bottom: var(--space-0);
+      --_overlap: var(--space-6);
+      --_btn-bg: var(--color-surface);
+      --_btn-color: var(--color-primary);
+      --_btn-border: var(--color-primary);
+      --_btn-bg-hover: var(--color-primary-soft);
+      --_btn-color-hover: var(--color-primary-dark);
     }
 
     .banner__submit {
