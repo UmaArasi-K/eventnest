@@ -1,31 +1,43 @@
 @layer components {
+  .login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
   .login {
     --_padding-block: var(--space-6);
     --_bg: var(--color-surface);
     --_border-color: var(--color-border);
     --_border-width: var(--border-width);
     --_radius: var(--radius-md);
-    --_shadow: var(--shadow-sm);
+    --_shadow: var(--shadow-md);
     --_padding: var(--space-5);
     --_gap: var(--space-2);
     --_width: var(--form-width);
     --_title-size: var(--font-size-xl);
     --_label-size: var(--font-size-sm);
     --_label-weight: var(--font-weight-medium);
-    --_input-height: var(--tap-size);
+    --_control-height: var(--tap-size);
     --_input-padding: var(--space-3);
     --_input-radius: var(--radius-sm);
-    --_btn-bg: var(--color-primary);
-    --_btn-color: var(--color-on-primary);
+    --_primary: var(--color-primary);
+    --_primary-dark: var(--color-primary-dark);
+    --_primary-soft: var(--color-primary-soft);
+    --_on-primary: var(--color-on-primary);
     --_btn-weight: var(--font-weight-bold);
     --_btn-radius: var(--radius-pill);
     --_btn-margin: var(--space-3);
+    --_roles-bg: var(--color-bg);
+    --_roles-padding: var(--space-1);
     --_note-color: var(--color-success);
-    --_back-color: var(--color-primary);
-    --_back-size: var(--font-size-sm);
+    --_toggle-width: var(--space-10);
+    --_transition: var(--transition);
+    --_focus: var(--focus-ring);
 
     display: grid;
-    justify-items: center;
+    flex: 1;
+    place-items: center;
     padding-block: var(--_padding-block);
   }
 
@@ -41,7 +53,43 @@
   }
 
   .login__title {
+    margin-bottom: var(--_gap);
     font-size: var(--_title-size);
+  }
+
+  .login__roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--_roles-padding);
+    padding: var(--_roles-padding);
+    margin: 0 0 var(--_gap);
+    background: var(--_roles-bg);
+    border: 0;
+    border-radius: var(--_btn-radius);
+  }
+
+  .login__role {
+    display: grid;
+    cursor: pointer;
+  }
+
+  .login__role-label {
+    display: grid;
+    place-items: center;
+    min-height: var(--_control-height);
+    font-weight: var(--_label-weight);
+    border-radius: var(--_btn-radius);
+    transition: background var(--_transition), color var(--_transition);
+  }
+
+  .login__role-input:checked + .login__role-label {
+    color: var(--_on-primary);
+    background: var(--_primary);
+  }
+
+  .login__role-input:focus-visible + .login__role-label {
+    outline: var(--_focus);
+    outline-offset: var(--_roles-padding);
   }
 
   .login__label {
@@ -50,29 +98,66 @@
   }
 
   .login__input {
-    min-height: var(--_input-height);
+    width: 100%;
+    min-height: var(--_control-height);
     padding-inline: var(--_input-padding);
     border: var(--_border-width) solid var(--_border-color);
     border-radius: var(--_input-radius);
   }
 
-  .login__submit {
-    min-height: var(--_input-height);
-    margin-top: var(--_btn-margin);
-    font-weight: var(--_btn-weight);
-    color: var(--_btn-color);
+  .login__password {
+    position: relative;
+  }
+
+  .login__input--password {
+    padding-right: var(--_toggle-width);
+  }
+
+  .login__toggle {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: var(--_toggle-width);
+    font-size: var(--_label-size);
+    font-weight: var(--_label-weight);
+    color: var(--_primary);
     cursor: pointer;
-    background: var(--_btn-bg);
+    background: none;
     border: 0;
+  }
+
+  .login__submit,
+  .login__back {
+    display: grid;
+    place-items: center;
+    min-height: var(--_control-height);
+    font-weight: var(--_btn-weight);
+    cursor: pointer;
     border-radius: var(--_btn-radius);
+    transition: background var(--_transition);
+  }
+
+  .login__submit {
+    margin-top: var(--_btn-margin);
+    color: var(--_on-primary);
+    background: var(--_primary);
+    border: 0;
+  }
+
+  .login__submit:hover {
+    background: var(--_primary-dark);
+  }
+
+  .login__back {
+    color: var(--_primary);
+    border: var(--_border-width) solid var(--_primary);
+  }
+
+  .login__back:hover {
+    background: var(--_primary-soft);
   }
 
   .login__note {
     color: var(--_note-color);
-  }
-
-  .login__back {
-    font-size: var(--_back-size);
-    color: var(--_back-color);
   }
 }
