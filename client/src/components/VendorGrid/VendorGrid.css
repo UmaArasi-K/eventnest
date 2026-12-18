@@ -7,7 +7,7 @@
     --_count-color: var(--color-muted);
     --_count-size: var(--font-size-sm);
     --_error-color: var(--color-error);
-    --_scroll-margin: var(--space-10);
+    --_scroll-margin: var(--header-offset);
     --_empty-gap: var(--space-2);
     --_empty-padding: var(--space-8);
     --_empty-bg: var(--color-surface);

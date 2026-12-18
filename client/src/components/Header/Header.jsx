@@ -1,7 +1,19 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { useActiveSection } from '../../hooks/useActiveSection.js'
 import './Header.css'
 
+const NAV = [
+  { id: 'home', label: 'Home', href: '/#top' },
+  { id: 'top-vendors', label: 'Top vendors', href: '/#top-vendors' },
+  { id: 'vendors', label: 'All vendors', href: '/#vendors' },
+]
+const SECTION_IDS = ['top-vendors', 'vendors']
+
 export default function Header({ search, onSearchChange }) {
+  const onHome = useLocation().pathname === '/'
+  const scrolled = useActiveSection(onHome ? SECTION_IDS : [])
+  const active = onHome ? scrolled : null
+
   return (
     <header className="header">
       <div className="header__inner container">
@@ -10,8 +22,16 @@ export default function Header({ search, onSearchChange }) {
         </Link>
 
         <nav className="header__nav" aria-label="Main">
-          <a className="header__link" href="/#top-vendors">Top vendors</a>
-          <a className="header__link" href="/#vendors">All vendors</a>
+          {NAV.map((item) => (
+            <a
+              key={item.id}
+              className={`header__link${active === item.id ? ' header__link--active' : ''}`}
+              href={item.href}
+              aria-current={active === item.id ? 'location' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         {onSearchChange && (

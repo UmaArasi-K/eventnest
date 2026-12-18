@@ -4,7 +4,7 @@
     --_item-width: var(--strip-item-width);
     --_title-size: var(--font-size-lg);
     --_strip-padding: var(--space-2);
-    --_scroll-margin: var(--space-10);
+    --_scroll-margin: var(--header-offset);
     --_fade-width: var(--fade-width);
     --_fade-color: var(--color-bg);
     --_fade-opacity: 1;
