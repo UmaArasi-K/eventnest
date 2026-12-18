@@ -63,6 +63,9 @@
     --ratio-card: 4 / 3;
     --strip-item-width: 5.5rem;
     --thumb-size: 4rem;
+    --card-thumb: 5.5rem;
+    --star-size: 1.5rem;
+    --star-icon: 0.875rem;
     --fade-width: 3rem;
     --header-offset: 5rem;
     --card-image-max: 11.25rem;

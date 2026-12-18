@@ -9,8 +9,12 @@
     --_lift: calc(var(--space-1) * -1);
     --_padding: var(--space-3);
     --_gap: var(--space-2);
-    --_ratio: var(--ratio-card);
-    --_image-max: var(--card-image-max);
+    --_columns: var(--card-thumb) 1fr;
+    --_ratio: auto;
+    --_image-height: 100%;
+    --_image-min: var(--card-thumb);
+    --_image-max: none;
+    --_body-align: center;
     --_title-size: var(--font-size-base);
     --_title-weight: var(--font-weight-bold);
     --_meta-size: var(--font-size-sm);
@@ -21,15 +25,16 @@
     --_pill-radius: var(--radius-pill);
     --_pill-weight: var(--font-weight-medium);
     --_pin-size: var(--pin-size);
-    --_badge-bg: var(--color-accent);
-    --_badge-color: var(--color-on-accent);
-    --_badge-size: var(--font-size-sm);
-    --_badge-padding: var(--space-1) var(--space-2);
-    --_badge-radius: var(--radius-pill);
-    --_badge-offset: var(--space-2);
+    --_star-bg: var(--color-accent);
+    --_star-color: var(--color-on-accent);
+    --_star-size: var(--star-size);
+    --_star-icon: var(--star-icon);
+    --_star-offset: var(--space-1);
     --_focus: var(--focus-ring);
     --_transition: var(--transition);
 
+    display: grid;
+    grid-template-columns: var(--_columns);
     overflow: hidden;
     background: var(--_bg);
     border: var(--_border-width) solid var(--_border-color);
@@ -54,25 +59,34 @@
 
   .vendor-card__image {
     width: 100%;
+    height: var(--_image-height);
+    min-height: var(--_image-min);
     max-height: var(--_image-max);
     aspect-ratio: var(--_ratio);
     object-fit: cover;
   }
 
-  .vendor-card__badge {
+  .vendor-card__star {
     position: absolute;
-    top: var(--_badge-offset);
-    left: var(--_badge-offset);
-    padding: var(--_badge-padding);
-    font-size: var(--_badge-size);
-    font-weight: var(--_title-weight);
-    color: var(--_badge-color);
-    background: var(--_badge-bg);
-    border-radius: var(--_badge-radius);
+    top: var(--_star-offset);
+    left: var(--_star-offset);
+    display: grid;
+    place-items: center;
+    width: var(--_star-size);
+    height: var(--_star-size);
+    color: var(--_star-color);
+    background: var(--_star-bg);
+    border-radius: var(--radius-round);
+  }
+
+  .vendor-card__star-icon {
+    width: var(--_star-icon);
+    height: var(--_star-icon);
   }
 
   .vendor-card__body {
     display: grid;
+    align-content: var(--_body-align);
     justify-items: start;
     gap: var(--_gap);
     padding: var(--_padding);
@@ -99,6 +113,18 @@
   .vendor-card__pin {
     margin-right: var(--_gap);
     font-size: var(--_pin-size);
+  }
+
+  /* 600px+: vertical card with a wide image on top. */
+  @media (min-width: 600px) {
+    .vendor-card {
+      --_columns: 1fr;
+      --_ratio: var(--ratio-card);
+      --_image-height: auto;
+      --_image-min: var(--space-0);
+      --_image-max: var(--card-image-max);
+      --_body-align: start;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
