@@ -1,0 +1,78 @@
+@layer components {
+  .login {
+    --_padding-block: var(--space-6);
+    --_bg: var(--color-surface);
+    --_border-color: var(--color-border);
+    --_border-width: var(--border-width);
+    --_radius: var(--radius-md);
+    --_shadow: var(--shadow-sm);
+    --_padding: var(--space-5);
+    --_gap: var(--space-2);
+    --_width: var(--form-width);
+    --_title-size: var(--font-size-xl);
+    --_label-size: var(--font-size-sm);
+    --_label-weight: var(--font-weight-medium);
+    --_input-height: var(--tap-size);
+    --_input-padding: var(--space-3);
+    --_input-radius: var(--radius-sm);
+    --_btn-bg: var(--color-primary);
+    --_btn-color: var(--color-on-primary);
+    --_btn-weight: var(--font-weight-bold);
+    --_btn-radius: var(--radius-pill);
+    --_btn-margin: var(--space-3);
+    --_note-color: var(--color-success);
+    --_back-color: var(--color-primary);
+    --_back-size: var(--font-size-sm);
+
+    display: grid;
+    justify-items: center;
+    padding-block: var(--_padding-block);
+  }
+
+  .login__form {
+    display: grid;
+    gap: var(--_gap);
+    width: min(100%, var(--_width));
+    padding: var(--_padding);
+    background: var(--_bg);
+    border: var(--_border-width) solid var(--_border-color);
+    border-radius: var(--_radius);
+    box-shadow: var(--_shadow);
+  }
+
+  .login__title {
+    font-size: var(--_title-size);
+  }
+
+  .login__label {
+    font-size: var(--_label-size);
+    font-weight: var(--_label-weight);
+  }
+
+  .login__input {
+    min-height: var(--_input-height);
+    padding-inline: var(--_input-padding);
+    border: var(--_border-width) solid var(--_border-color);
+    border-radius: var(--_input-radius);
+  }
+
+  .login__submit {
+    min-height: var(--_input-height);
+    margin-top: var(--_btn-margin);
+    font-weight: var(--_btn-weight);
+    color: var(--_btn-color);
+    cursor: pointer;
+    background: var(--_btn-bg);
+    border: 0;
+    border-radius: var(--_btn-radius);
+  }
+
+  .login__note {
+    color: var(--_note-color);
+  }
+
+  .login__back {
+    font-size: var(--_back-size);
+    color: var(--_back-color);
+  }
+}

@@ -1,0 +1,18 @@
+@layer components {
+  .home {
+    --_gap: var(--space-6);
+    --_padding-block: var(--space-6);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--_gap);
+    padding-block: var(--_padding-block);
+  }
+
+  @media (min-width: 900px) {
+    .home {
+      --_gap: var(--space-8);
+      --_padding-block: var(--space-8);
+    }
+  }
+}

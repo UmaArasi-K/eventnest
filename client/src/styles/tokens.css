@@ -1,0 +1,74 @@
+@layer tokens {
+  :root {
+    /* Colours */
+    --color-primary: #6d28d9;
+    --color-primary-dark: #5b21b6;
+    --color-primary-soft: #ede9fe;
+    --color-accent: #f59e0b;
+    --color-bg: #f8f7fc;
+    --color-surface: #ffffff;
+    --color-text: #1f1b2e;
+    --color-muted: #6b6880;
+    --color-border: #e4e1ef;
+    --color-on-primary: #ffffff;
+    --color-on-accent: #1f1b2e;
+    --color-whatsapp: #25d366;
+    --color-whatsapp-dark: #1ebe5b;
+    --color-success: #15803d;
+    --color-error: #b91c1c;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-8: 3rem;
+    --space-10: 4rem;
+
+    /* Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-pill: 999px;
+    --radius-round: 50%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgb(31 27 46 / 10%);
+    --shadow-md: 0 6px 18px rgb(31 27 46 / 14%);
+
+    /* Typography */
+    --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+    --font-size-2xl: 2.25rem;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+    --line-height: 1.5;
+    --line-height-tight: 1.2;
+
+    /* Sizes and misc */
+    --border-width: 1px;
+    --border-width-thick: 2px;
+    --container-width: 72rem;
+    --tap-size: 2.75rem;
+    --icon-size: 1.75rem;
+    --ratio-card: 4 / 3;
+    --strip-item-width: 15rem;
+    --form-width: 24rem;
+    --focus-ring: var(--border-width-thick) solid var(--color-primary);
+    --transition: 150ms ease;
+    --z-header: 10;
+    --z-floating: 20;
+
+    /*
+     * Breakpoints (mobile-first, min-width).
+     * var() does not work inside @media, so these values are repeated in
+     * the media queries: sm = 600px, md = 900px.
+     */
+    --bp-sm: 600px;
+    --bp-md: 900px;
+  }
+}

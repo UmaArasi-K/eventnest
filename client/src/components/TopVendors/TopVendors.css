@@ -1,0 +1,29 @@
+@layer components {
+  .top-vendors {
+    --_gap: var(--space-4);
+    --_item-width: var(--strip-item-width);
+    --_title-size: var(--font-size-lg);
+    --_padding-bottom: var(--space-2);
+    --_scroll-margin: var(--space-10);
+
+    scroll-margin-top: var(--_scroll-margin);
+  }
+
+  .top-vendors__title {
+    margin-bottom: var(--_gap);
+    font-size: var(--_title-size);
+  }
+
+  .top-vendors__strip {
+    display: flex;
+    gap: var(--_gap);
+    padding-bottom: var(--_padding-bottom);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .top-vendors__item {
+    flex: 0 0 var(--_item-width);
+    scroll-snap-align: start;
+  }
+}

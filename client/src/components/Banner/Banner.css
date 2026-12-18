@@ -1,0 +1,66 @@
+@layer components {
+  .banner {
+    --_bg: var(--color-primary);
+    --_bg-end: var(--color-primary-dark);
+    --_color: var(--color-on-primary);
+    --_padding-block: var(--space-8);
+    --_gap: var(--space-3);
+    --_title-size: var(--font-size-xl);
+    --_label-size: var(--font-size-sm);
+    --_label-weight: var(--font-weight-medium);
+    --_filter-gap: var(--space-1);
+    --_filter-width: 100%;
+    --_select-bg: var(--color-surface);
+    --_select-color: var(--color-text);
+    --_select-height: var(--tap-size);
+    --_select-padding: var(--space-3);
+    --_select-radius: var(--radius-md);
+
+    color: var(--_color);
+    background: linear-gradient(135deg, var(--_bg), var(--_bg-end));
+  }
+
+  .banner__inner {
+    display: grid;
+    gap: var(--_gap);
+    padding-block: var(--_padding-block);
+  }
+
+  .banner__title {
+    font-size: var(--_title-size);
+  }
+
+  .banner__filters {
+    display: grid;
+    gap: var(--_filter-gap);
+    width: var(--_filter-width);
+  }
+
+  .banner__label {
+    font-size: var(--_label-size);
+    font-weight: var(--_label-weight);
+  }
+
+  .banner__select {
+    width: 100%;
+    min-height: var(--_select-height);
+    padding-inline: var(--_select-padding);
+    color: var(--_select-color);
+    background: var(--_select-bg);
+    border: 0;
+    border-radius: var(--_select-radius);
+  }
+
+  @media (min-width: 600px) {
+    .banner {
+      --_filter-width: var(--form-width);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .banner {
+      --_padding-block: var(--space-10);
+      --_title-size: var(--font-size-2xl);
+    }
+  }
+}

@@ -1,0 +1,70 @@
+@layer components {
+  .vendor-card {
+    --_bg: var(--color-surface);
+    --_border-color: var(--color-border);
+    --_border-width: var(--border-width);
+    --_radius: var(--radius-md);
+    --_shadow: var(--shadow-sm);
+    --_padding: var(--space-4);
+    --_gap: var(--space-1);
+    --_ratio: var(--ratio-card);
+    --_title-size: var(--font-size-base);
+    --_title-weight: var(--font-weight-bold);
+    --_meta-size: var(--font-size-sm);
+    --_meta-color: var(--color-muted);
+    --_badge-bg: var(--color-accent);
+    --_badge-color: var(--color-on-accent);
+    --_badge-size: var(--font-size-sm);
+    --_badge-padding: var(--space-1) var(--space-2);
+    --_badge-radius: var(--radius-pill);
+    --_badge-offset: var(--space-2);
+
+    overflow: hidden;
+    background: var(--_bg);
+    border: var(--_border-width) solid var(--_border-color);
+    border-radius: var(--_radius);
+    box-shadow: var(--_shadow);
+  }
+
+  .vendor-card--top {
+    --_border-color: var(--color-accent);
+    --_shadow: var(--shadow-md);
+  }
+
+  .vendor-card__media {
+    position: relative;
+  }
+
+  .vendor-card__image {
+    width: 100%;
+    aspect-ratio: var(--_ratio);
+    object-fit: cover;
+  }
+
+  .vendor-card__badge {
+    position: absolute;
+    top: var(--_badge-offset);
+    left: var(--_badge-offset);
+    padding: var(--_badge-padding);
+    font-size: var(--_badge-size);
+    font-weight: var(--_title-weight);
+    color: var(--_badge-color);
+    background: var(--_badge-bg);
+    border-radius: var(--_badge-radius);
+  }
+
+  .vendor-card__body {
+    display: grid;
+    gap: var(--_gap);
+    padding: var(--_padding);
+  }
+
+  .vendor-card__title {
+    font-size: var(--_title-size);
+  }
+
+  .vendor-card__meta {
+    font-size: var(--_meta-size);
+    color: var(--_meta-color);
+  }
+}

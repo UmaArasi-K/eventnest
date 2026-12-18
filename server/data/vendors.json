@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Lens & Light Studios",
+    "category": "Photographer",
+    "city": "Chennai",
+    "image": "https://picsum.photos/seed/vendor1/400/300",
+    "isTop": true
+  },
+  {
+    "id": 2,
+    "name": "Spice Route Caterers",
+    "category": "Caterer",
+    "city": "Bangalore",
+    "image": "https://picsum.photos/seed/vendor2/400/300",
+    "isTop": true
+  },
+  {
+    "id": 3,
+    "name": "Petal & Bloom Decor",
+    "category": "Decorator",
+    "city": "Mumbai",
+    "image": "https://picsum.photos/seed/vendor3/400/300",
+    "isTop": false
+  },
+  {
+    "id": 4,
+    "name": "Grand Orchid Banquet",
+    "category": "Venue",
+    "city": "Chennai",
+    "image": "https://picsum.photos/seed/vendor4/400/300",
+    "isTop": true
+  },
+  {
+    "id": 5,
+    "name": "BeatDrop DJ Collective",
+    "category": "DJ",
+    "city": "Delhi",
+    "image": "https://picsum.photos/seed/vendor5/400/300",
+    "isTop": false
+  },
+  {
+    "id": 6,
+    "name": "Glow Bridal Makeup",
+    "category": "Makeup",
+    "city": "Kochi",
+    "image": "https://picsum.photos/seed/vendor6/400/300",
+    "isTop": true
+  },
+  {
+    "id": 7,
+    "name": "Candid Moments",
+    "category": "Photographer",
+    "city": "Kochi",
+    "image": "https://picsum.photos/seed/vendor7/400/300",
+    "isTop": false
+  },
+  {
+    "id": 8,
+    "name": "Royal Feast Catering",
+    "category": "Caterer",
+    "city": "Chennai",
+    "image": "https://picsum.photos/seed/vendor8/400/300",
+    "isTop": false
+  },
+  {
+    "id": 9,
+    "name": "Dreamscape Events Decor",
+    "category": "Decorator",
+    "city": "Bangalore",
+    "image": "https://picsum.photos/seed/vendor9/400/300",
+    "isTop": true
+  },
+  {
+    "id": 10,
+    "name": "Lakeview Gardens",
+    "category": "Venue",
+    "city": "Bangalore",
+    "image": "https://picsum.photos/seed/vendor10/400/300",
+    "isTop": false
+  },
+  {
+    "id": 11,
+    "name": "Pulse Sound & Lights",
+    "category": "DJ",
+    "city": "Mumbai",
+    "image": "https://picsum.photos/seed/vendor11/400/300",
+    "isTop": true
+  },
+  {
+    "id": 12,
+    "name": "Blush Studio",
+    "category": "Makeup",
+    "city": "Delhi",
+    "image": "https://picsum.photos/seed/vendor12/400/300",
+    "isTop": false
+  }
+]
