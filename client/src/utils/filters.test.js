@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { getResultsHeading, hasActiveFilters } from './filters.js'
+import { getResultsHeading, getResultsParts, hasActiveFilters } from './filters.js'
 
 describe('hasActiveFilters', () => {
   it('is false when nothing is set', () => {
@@ -34,5 +34,15 @@ describe('getResultsHeading', () => {
   it('includes category with and without city', () => {
     assert.equal(getResultsHeading(2, '', '', 'DJ'), '2 results in DJ')
     assert.equal(getResultsHeading(1, '', 'Kochi', 'Makeup'), '1 result in Makeup based in Kochi')
+  })
+})
+
+describe('getResultsParts', () => {
+  it('splits the heading so the term can be styled', () => {
+    assert.deepEqual(getResultsParts(2, 'Spice', 'Chennai'), { lead: '2 results', term: 'Spice', tail: ' in Chennai' })
+  })
+
+  it('has no term or tail without filters', () => {
+    assert.deepEqual(getResultsParts(12), { lead: '12 vendors', term: '', tail: '' })
   })
 })

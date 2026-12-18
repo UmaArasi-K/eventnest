@@ -6,7 +6,7 @@ import VendorGrid from '../../components/VendorGrid/VendorGrid.jsx'
 import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton.jsx'
 import { useDebounce } from '../../hooks/useDebounce.js'
 import { useVendors } from '../../hooks/useVendors.js'
-import { getResultsHeading, hasActiveFilters } from '../../utils/filters.js'
+import { getResultsParts, hasActiveFilters } from '../../utils/filters.js'
 import './Home.css'
 
 export default function Home() {
@@ -52,7 +52,7 @@ export default function Home() {
         {!filtersActive && <TopVendors vendors={topVendors} />}
         <VendorGrid
           {...filtered}
-          heading={getResultsHeading(filtered.total, search, city, category)}
+          parts={getResultsParts(filtered.total, search, city, category)}
           filtersActive={filtersActive}
           onClear={clearFilters}
         />
