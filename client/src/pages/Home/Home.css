@@ -2,7 +2,7 @@
   .home {
     --_gap: var(--space-6);
     --_padding-block: var(--space-5);
-    --_clearance: var(--space-10);
+    --_clearance: var(--fab-clearance);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
