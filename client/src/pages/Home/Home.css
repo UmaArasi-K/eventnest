@@ -1,7 +1,7 @@
 @layer components {
   .home {
     --_gap: var(--space-6);
-    --_padding-block: var(--space-6);
+    --_padding-block: var(--space-5);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -11,8 +11,7 @@
 
   @media (min-width: 900px) {
     .home {
-      --_gap: var(--space-8);
-      --_padding-block: var(--space-8);
+      --_gap: var(--space-6);
     }
   }
 }

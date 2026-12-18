@@ -12,9 +12,10 @@ import './Home.css'
 export default function Home() {
   const [searchText, setSearchText] = useState('')
   const [city, setCity] = useState('')
+  const [category, setCategory] = useState('')
   const search = useDebounce(searchText.trim())
 
-  const filters = { search, city }
+  const filters = { search, city, category }
   const filtered = useVendors(filters)
   // Unfiltered list: feeds the city dropdown and the top vendors strip.
   const all = useVendors()
@@ -24,22 +25,34 @@ export default function Home() {
     () => [...new Set(all.vendors.map((v) => v.city))].sort(),
     [all.vendors],
   )
+  const categories = useMemo(
+    () => [...new Set(all.vendors.map((v) => v.category))].sort(),
+    [all.vendors],
+  )
   const topVendors = useMemo(() => all.vendors.filter((v) => v.isTop), [all.vendors])
 
   function clearFilters() {
     setSearchText('')
     setCity('')
+    setCategory('')
   }
 
   return (
     <>
       <Header search={searchText} onSearchChange={setSearchText} />
-      <Banner cities={cities} city={city} onCityChange={setCity} />
+      <Banner
+        cities={cities}
+        categories={categories}
+        city={city}
+        category={category}
+        onCityChange={setCity}
+        onCategoryChange={setCategory}
+      />
       <main className="home container">
         {!filtersActive && <TopVendors vendors={topVendors} />}
         <VendorGrid
           {...filtered}
-          heading={getResultsHeading(filtered.total, search, city)}
+          heading={getResultsHeading(filtered.total, search, city, category)}
           filtersActive={filtersActive}
           onClear={clearFilters}
         />

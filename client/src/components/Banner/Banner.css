@@ -3,19 +3,36 @@
     --_bg: var(--color-primary);
     --_bg-end: var(--color-primary-dark);
     --_color: var(--color-on-primary);
-    --_padding-block: var(--space-8);
-    --_gap: var(--space-3);
-    --_title-size: var(--font-size-xl);
+    --_padding-top: var(--space-3);
+    --_gap: var(--space-2);
+    --_overlap: var(--space-8);
+    --_title-size: var(--font-size-lg);
+    --_card-bg: var(--color-surface);
+    --_card-color: var(--color-text);
+    --_card-padding: var(--space-4);
+    --_card-gap: var(--space-3);
+    --_card-radius: var(--radius-md);
+    --_card-shadow: var(--shadow-md);
+    --_card-margin-top: var(--space-3);
+    --_columns: 1fr;
     --_label-size: var(--font-size-sm);
     --_label-weight: var(--font-weight-medium);
-    --_filter-gap: var(--space-1);
-    --_filter-width: 100%;
-    --_select-bg: var(--color-surface);
-    --_select-color: var(--color-text);
-    --_select-height: var(--tap-size);
-    --_select-padding: var(--space-3);
-    --_select-radius: var(--radius-md);
+    --_label-color: var(--color-muted);
+    --_field-gap: var(--space-1);
+    --_control-height: var(--tap-size);
+    --_control-padding: var(--space-3);
+    --_control-radius: var(--radius-sm);
+    --_control-border: var(--color-border);
+    --_border-width: var(--border-width);
+    --_btn-bg: var(--color-accent);
+    --_btn-bg-hover: var(--color-primary);
+    --_btn-color: var(--color-on-accent);
+    --_btn-color-hover: var(--color-on-primary);
+    --_btn-weight: var(--font-weight-bold);
+    --_btn-padding: var(--space-6);
+    --_transition: var(--transition);
 
+    margin-bottom: var(--_overlap);
     color: var(--_color);
     background: linear-gradient(135deg, var(--_bg), var(--_bg-end));
   }
@@ -23,44 +40,82 @@
   .banner__inner {
     display: grid;
     gap: var(--_gap);
-    padding-block: var(--_padding-block);
+    padding-top: var(--_padding-top);
   }
 
   .banner__title {
     font-size: var(--_title-size);
   }
 
-  .banner__filters {
+  .banner__card {
     display: grid;
-    gap: var(--_filter-gap);
-    width: var(--_filter-width);
+    grid-template-columns: var(--_columns);
+    gap: var(--_card-gap);
+    align-items: end;
+    margin-top: var(--_card-margin-top);
+    margin-bottom: calc(var(--_overlap) * -1);
+    padding: var(--_card-padding);
+    color: var(--_card-color);
+    background: var(--_card-bg);
+    border-radius: var(--_card-radius);
+    box-shadow: var(--_card-shadow);
+  }
+
+  .banner__field {
+    display: grid;
+    gap: var(--_field-gap);
   }
 
   .banner__label {
     font-size: var(--_label-size);
     font-weight: var(--_label-weight);
+    color: var(--_label-color);
   }
 
   .banner__select {
     width: 100%;
-    min-height: var(--_select-height);
-    padding-inline: var(--_select-padding);
-    color: var(--_select-color);
-    background: var(--_select-bg);
+    min-height: var(--_control-height);
+    padding-inline: var(--_control-padding);
+    background: var(--_card-bg);
+    border: var(--_border-width) solid var(--_control-border);
+    border-radius: var(--_control-radius);
+  }
+
+  .banner__submit {
+    min-height: var(--_control-height);
+    padding-inline: var(--_btn-padding);
+    font-weight: var(--_btn-weight);
+    color: var(--_btn-color);
+    cursor: pointer;
+    background: var(--_btn-bg);
     border: 0;
-    border-radius: var(--_select-radius);
+    border-radius: var(--_control-radius);
+    transition: background var(--_transition), color var(--_transition);
+  }
+
+  .banner__submit:hover {
+    color: var(--_btn-color-hover);
+    background: var(--_btn-bg-hover);
   }
 
   @media (min-width: 600px) {
     .banner {
-      --_filter-width: var(--form-width);
+      --_overlap: var(--space-6);
+      --_columns: 1fr 1fr;
+    }
+
+    .banner__submit {
+      grid-column: 1 / -1;
     }
   }
 
   @media (min-width: 900px) {
     .banner {
-      --_padding-block: var(--space-10);
-      --_title-size: var(--font-size-2xl);
+      --_columns: 1fr 1fr auto;
+    }
+
+    .banner__submit {
+      grid-column: auto;
     }
   }
 }
