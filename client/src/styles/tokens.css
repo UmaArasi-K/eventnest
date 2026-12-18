@@ -70,9 +70,10 @@
     /*
      * Breakpoints (mobile-first, min-width).
      * var() does not work inside @media, so these values are repeated in
-     * the media queries: sm = 600px, md = 900px, lg = 1024px.
+     * the media queries: sm = 600px, nav = 768px, md = 900px, lg = 1024px.
      */
     --bp-sm: 600px;
+    --bp-nav: 768px;
     --bp-md: 900px;
     --bp-lg: 1024px;
   }

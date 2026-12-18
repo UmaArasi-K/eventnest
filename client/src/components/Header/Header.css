@@ -3,20 +3,40 @@
     --_bg: var(--color-surface);
     --_border-color: var(--color-border);
     --_border-width: var(--border-width);
+    --_shadow: var(--shadow-md);
     --_padding-block: var(--space-3);
     --_gap: var(--space-3);
     --_z: var(--z-header);
+    --_position: relative;
     --_logo-size: var(--font-size-lg);
     --_logo-weight: var(--font-weight-bold);
     --_logo-color: var(--color-primary);
     --_accent: var(--color-accent);
-    --_link-size: var(--font-size-sm);
+    --_transition: var(--transition);
+
+    /* menu (dropdown on mobile, inline on wider screens) */
+    --_menu-display: none;
+    --_menu-padding: var(--space-4);
+    --_menu-gap: var(--space-3);
+    --_nav-direction: column;
+    --_nav-order: 1;
+    --_actions-order: 2;
+    --_actions-direction: column;
+    --_actions-margin: 0;
+    --_toggle-display: inline-flex;
+    --_toggle-size: var(--tap-size);
+    --_toggle-color: var(--color-primary);
+    --_toggle-radius: var(--radius-sm);
+
+    /* links */
+    --_link-size: var(--font-size-base);
     --_link-color: var(--color-text);
     --_link-weight: var(--font-weight-medium);
     --_link-underline: var(--border-width-thick);
-    --_link-padding: var(--space-1);
+    --_link-padding: var(--space-2);
     --_link-hover: var(--color-primary);
-    --_transition: var(--transition);
+
+    /* search */
     --_input-bg: var(--color-bg);
     --_input-height: var(--tap-size);
     --_input-padding: var(--space-4);
@@ -24,17 +44,17 @@
     --_search-width: 100%;
     --_search-grow: 0;
     --_search-basis: 100%;
-    --_search-order: 0;
-    --_actions-basis: 100%;
-    --_position: static;
-    --_logo-margin: auto;
-    --_actions-margin: 0;
+    --_search-order: 3;
 
     position: var(--_position);
     top: 0;
     z-index: var(--_z);
     background: var(--_bg);
     border-bottom: var(--_border-width) solid var(--_border-color);
+  }
+
+  .header--open {
+    --_menu-display: grid;
   }
 
   .header__inner {
@@ -46,7 +66,6 @@
   }
 
   .header__logo {
-    margin-right: var(--_logo-margin);
     font-size: var(--_logo-size);
     font-weight: var(--_logo-weight);
     color: var(--_logo-color);
@@ -56,9 +75,59 @@
     color: var(--_accent);
   }
 
+  .header__toggle {
+    display: var(--_toggle-display);
+    align-items: center;
+    justify-content: center;
+    width: var(--_toggle-size);
+    height: var(--_toggle-size);
+    margin-left: auto;
+    color: var(--_toggle-color);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--_toggle-radius);
+  }
+
+  .header__toggle-icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .header__search {
+    flex: var(--_search-grow) 1 var(--_search-basis);
+    order: var(--_search-order);
+    max-width: var(--_search-width);
+  }
+
+  .header__input {
+    width: 100%;
+    min-height: var(--_input-height);
+    padding-inline: var(--_input-padding);
+    background: var(--_input-bg);
+    border: var(--_border-width) solid var(--_border-color);
+    border-radius: var(--_input-radius);
+  }
+
+  /* Dropdown panel on mobile; display: contents on wider screens. */
+  .header__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: var(--_menu-display);
+    gap: var(--_menu-gap);
+    padding: var(--_menu-padding);
+    background: var(--_bg);
+    border-bottom: var(--_border-width) solid var(--_border-color);
+    box-shadow: var(--_shadow);
+  }
+
   .header__nav {
     display: flex;
+    flex-direction: var(--_nav-direction);
     gap: var(--_gap);
+    order: var(--_nav-order);
   }
 
   .header__link {
@@ -80,25 +149,11 @@
     border-bottom-color: var(--_link-hover);
   }
 
-  .header__search {
-    flex: var(--_search-grow) 1 var(--_search-basis);
-    order: var(--_search-order);
-    max-width: var(--_search-width);
-  }
-
-  .header__input {
-    width: 100%;
-    min-height: var(--_input-height);
-    padding-inline: var(--_input-padding);
-    background: var(--_input-bg);
-    border: var(--_border-width) solid var(--_border-color);
-    border-radius: var(--_input-radius);
-  }
-
   .header__actions {
     display: flex;
-    flex-basis: var(--_actions-basis);
+    flex-direction: var(--_actions-direction);
     gap: var(--_gap);
+    order: var(--_actions-order);
     margin-left: var(--_actions-margin);
   }
 
@@ -109,16 +164,14 @@
     --_btn-border-width: var(--border-width);
     --_btn-radius: var(--radius-pill);
     --_btn-height: var(--tap-size);
-    --_btn-padding: var(--space-3);
+    --_btn-padding: var(--space-4);
     --_btn-size: var(--font-size-sm);
     --_btn-weight: var(--font-weight-medium);
-    --_btn-flex: 1;
     --_btn-bg-hover: var(--color-primary-soft);
     --_btn-color-hover: var(--color-primary-dark);
     --_btn-transition: var(--transition);
 
     display: inline-flex;
-    flex: var(--_btn-flex);
     align-items: center;
     justify-content: center;
     min-height: var(--_btn-height);
@@ -145,25 +198,26 @@
     --_btn-color-hover: var(--color-on-primary);
   }
 
-  @media (min-width: 900px) {
+  /* 768px+: inline nav and buttons, search on its own row. */
+  @media (min-width: 768px) {
     .header {
       --_position: sticky;
-      --_search-order: 1;
-      --_actions-basis: auto;
+      --_menu-display: contents;
+      --_toggle-display: none;
+      --_nav-direction: row;
+      --_actions-direction: row;
       --_actions-margin: auto;
-      --_logo-margin: 0;
-    }
-
-    .header__btn {
-      --_btn-flex: none;
-      --_btn-padding: var(--space-4);
+      --_link-size: var(--font-size-sm);
+      --_link-padding: var(--space-1);
     }
   }
 
+  /* 1024px+: everything in one row. */
   @media (min-width: 1024px) {
     .header {
       --_gap: var(--space-4);
-      --_search-order: 0;
+      --_search-order: 2;
+      --_actions-order: 3;
       --_search-width: var(--form-width);
       --_search-grow: 1;
       --_search-basis: auto;
