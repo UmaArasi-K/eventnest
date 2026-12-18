@@ -1,16 +1,31 @@
-# React + Vite
+# EventNest
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Event and vendor listing homepage (pre-interview task for HarEvent).
 
-Currently, two official plugins are available:
+- `client/` React 19 + Vite, plain component-based CSS (see `PLAN.md` for the styling rules)
+- `server/` Express 5 (ESM): routes, controllers, models; data in `server/data/vendors.json`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+Two terminals:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd server && npm install && npm run dev    # http://localhost:5000
+cd client && npm install && npm run dev    # http://localhost:5173 (proxies /api to :5000)
+```
 
-## Expanding the Oxlint configuration
+Open http://localhost:5173. Lint: `cd client && npm run lint`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## API
+
+`GET /api/vendors?search=&city=&category=` returns `{ total, vendors }`.
+All params are optional and case-insensitive: `search` matches part of the name, `city` and `category` match exactly.
+
+```bash
+curl "http://localhost:5000/api/vendors?city=chennai&category=venue"
+```
+
+## Notes
+
+- WhatsApp number: copy `client/.env.example` to `client/.env` and set `VITE_WHATSAPP_NUMBER`. `.env` is git-ignored.
+- `/login` has no real authentication.
