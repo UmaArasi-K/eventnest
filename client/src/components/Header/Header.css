@@ -23,11 +23,14 @@
     --_input-radius: var(--radius-pill);
     --_search-width: 100%;
     --_search-grow: 0;
-    --_basis: 100%;
+    --_search-basis: 100%;
+    --_search-order: 0;
+    --_actions-basis: 100%;
+    --_position: static;
     --_logo-margin: auto;
     --_actions-margin: 0;
 
-    position: sticky;
+    position: var(--_position);
     top: 0;
     z-index: var(--_z);
     background: var(--_bg);
@@ -78,7 +81,8 @@
   }
 
   .header__search {
-    flex: var(--_search-grow) 1 var(--_basis);
+    flex: var(--_search-grow) 1 var(--_search-basis);
+    order: var(--_search-order);
     max-width: var(--_search-width);
   }
 
@@ -93,7 +97,7 @@
 
   .header__actions {
     display: flex;
-    flex-basis: var(--_basis);
+    flex-basis: var(--_actions-basis);
     gap: var(--_gap);
     margin-left: var(--_actions-margin);
   }
@@ -143,17 +147,26 @@
 
   @media (min-width: 900px) {
     .header {
-      --_gap: var(--space-4);
-      --_logo-margin: 0;
-      --_search-width: var(--form-width);
-      --_search-grow: 1;
-      --_basis: auto;
+      --_position: sticky;
+      --_search-order: 1;
+      --_actions-basis: auto;
       --_actions-margin: auto;
+      --_logo-margin: 0;
     }
 
     .header__btn {
       --_btn-flex: none;
       --_btn-padding: var(--space-4);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .header {
+      --_gap: var(--space-4);
+      --_search-order: 0;
+      --_search-width: var(--form-width);
+      --_search-grow: 1;
+      --_search-basis: auto;
     }
   }
 }

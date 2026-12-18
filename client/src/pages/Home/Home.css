@@ -2,11 +2,12 @@
   .home {
     --_gap: var(--space-6);
     --_padding-block: var(--space-5);
+    --_clearance: var(--space-10);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--_gap);
-    padding-block: var(--_padding-block);
+    padding-block: var(--_padding-block) var(--_clearance);
   }
 
   @media (min-width: 900px) {

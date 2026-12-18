@@ -5,7 +5,6 @@
     --_color: var(--color-on-primary);
     --_offset: var(--space-4);
     --_height: var(--tap-size);
-    --_padding: var(--space-4);
     --_gap: var(--space-2);
     --_radius: var(--radius-pill);
     --_shadow: var(--shadow-md);
@@ -14,6 +13,8 @@
     --_z: var(--z-floating);
     --_transition: var(--transition);
     --_text-display: none;
+    --_icon-size: var(--icon-size);
+    --_padding: var(--space-3);
 
     position: fixed;
     right: var(--_offset);
@@ -35,6 +36,15 @@
     transition: background var(--_transition);
   }
 
+  .whatsapp__icon {
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+  }
+
+  .whatsapp__dot {
+    fill: var(--_bg);
+  }
+
   .whatsapp:hover {
     background: var(--_bg-hover);
   }
@@ -45,6 +55,7 @@
 
   @media (min-width: 600px) {
     .whatsapp {
+      --_padding: var(--space-4);
       --_text-display: inline;
     }
   }
